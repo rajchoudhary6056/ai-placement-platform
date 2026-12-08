@@ -20,18 +20,27 @@ const skillGapRoutes = require("./routes/skillGapRoutes");
 
 const app = express();
 
+
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:4173",
   "https://ai-placement-platform-nine.vercel.app",
   "https://ai-placement-platform-4ecypb4hr-raj466.vercel.app",
-  "https://YOUR-EXACT-VERCEL-DOMAIN.vercel.app",
 ];
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
+      const isProjectVercelDomain =
+        origin &&
+        origin.startsWith("https://ai-placement-platform-") &&
+        origin.endsWith(".vercel.app");
+
+      if (
+        !origin ||
+        allowedOrigins.includes(origin) ||
+        isProjectVercelDomain
+      ) {
         return callback(null, true);
       }
 
@@ -43,6 +52,7 @@ app.use(
     allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
+
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
